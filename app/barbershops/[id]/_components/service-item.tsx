@@ -166,87 +166,95 @@ const ServiceItem = ({
                   </Button>
                 </SheetTrigger>
 
-                <SheetContent className="p-0 w-full sm:max-w-lg md:max-w-2xl lg:max-w-4xl">
-                  <SheetHeader className="text-left px-5 py-6 border-b border-solid border-secondary">
+                <SheetContent className="p-0 w-full sm:max-w-lg md:max-w-2xl lg:max-w-4xl flex flex-col">
+                  <SheetHeader className="text-left px-5 py-6 border-b border-solid border-secondary flex-shrink-0">
                     <SheetTitle>Make a booking</SheetTitle>
                   </SheetHeader>
 
-                  <div className="py-6 px-5">
-                    <div className="flex flex-col lg:flex-row gap-6">
-                      {/* Calendar Section */}
-                      <div className="flex-1 min-w-0">
-                        <h3 className="text-lg font-semibold mb-4">
-                          Select Date
-                        </h3>
-                        <Calendar
-                          mode="single"
-                          selected={date}
-                          onSelect={handleDateClick}
-                          fromDate={addDays(new Date(), 1)}
-                          className="w-full"
-                          classNames={{
-                            months: "w-full",
-                            month: "w-full space-y-4",
-                            table: "w-full border-collapse",
-                            head_row: "flex w-full",
-                            head_cell: "text-muted-foreground rounded-md font-normal text-[0.8rem] flex-1 text-center py-2",
-                            row: "flex w-full mt-2",
-                            cell: "flex-1 text-center text-sm p-0 relative h-12",
-                            day: "w-full h-12 p-0 font-normal aria-selected:opacity-100 flex items-center justify-center rounded-md hover:bg-accent hover:text-accent-foreground",
-                            day_selected: "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground",
-                            day_today: "bg-accent text-accent-foreground",
-                            day_outside: "text-muted-foreground opacity-50",
-                            day_disabled: "text-muted-foreground opacity-50",
-                            nav_button_previous: "absolute left-1 h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100",
-                            nav_button_next: "absolute right-1 h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100",
-                            caption: "flex justify-center pt-1 relative items-center text-transform: capitalize",
-                          }}
-                        />
-                      </div>
-
-                      {/* Time Selection Section */}
-                      {date && (
-                        <div className="flex-1 lg:max-w-sm">
+                  <div className="flex-1 overflow-y-auto">
+                    <div className="py-6 px-5">
+                      <div className="flex flex-col lg:flex-row gap-6">
+                        {/* Calendar Section */}
+                        <div className="flex-1 min-w-0">
                           <h3 className="text-lg font-semibold mb-4">
-                            Select Time
+                            Select Date
                           </h3>
-                          <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-2 gap-2">
-                            {timeList.map((time) => (
-                              <Button
-                                onClick={() => handleHourClick(time)}
-                                variant={hour === time ? "default" : "outline"}
-                                className="rounded-full"
-                                key={time}
-                              >
-                                {time}
-                              </Button>
-                            ))}
-                          </div>
+                          <Calendar
+                            mode="single"
+                            selected={date}
+                            onSelect={handleDateClick}
+                            fromDate={addDays(new Date(), 1)}
+                            className="w-full"
+                            classNames={{
+                              months: "w-full",
+                              month: "w-full space-y-4",
+                              table: "w-full border-collapse",
+                              head_row: "flex w-full",
+                              head_cell:
+                                "text-muted-foreground rounded-md font-normal text-[0.8rem] flex-1 text-center py-2",
+                              row: "flex w-full mt-2",
+                              cell: "flex-1 text-center text-sm p-0 relative h-12",
+                              day: "w-full h-12 p-0 font-normal aria-selected:opacity-100 flex items-center justify-center rounded-md hover:bg-accent hover:text-accent-foreground",
+                              day_selected:
+                                "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground",
+                              day_today: "bg-accent text-accent-foreground",
+                              day_outside: "text-muted-foreground opacity-50",
+                              day_disabled: "text-muted-foreground opacity-50",
+                              nav_button_previous:
+                                "absolute left-1 h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100",
+                              nav_button_next:
+                                "absolute right-1 h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100",
+                              caption:
+                                "flex justify-center pt-1 relative items-center text-transform: capitalize",
+                            }}
+                          />
                         </div>
-                      )}
+
+                        {/* Time Selection Section */}
+                        {date && (
+                          <div className="flex-1 lg:max-w-sm">
+                            <h3 className="text-lg font-semibold mb-4">
+                              Select Time
+                            </h3>
+                            <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-2 gap-2">
+                              {timeList.map((time) => (
+                                <Button
+                                  onClick={() => handleHourClick(time)}
+                                  variant={hour === time ? "default" : "outline"}
+                                  className="rounded-full"
+                                  key={time}
+                                >
+                                  {time}
+                                </Button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="py-6 px-5 border-t border-solid border-secondary">
+                      <BookingInfo
+                        booking={{
+                          barbershop: barbershop,
+                          date:
+                            date && hour
+                              ? setMinutes(
+                                  setHours(date, Number(hour.split(":")[0])),
+                                  Number(hour.split(":")[1])
+                                )
+                              : undefined,
+                          service: service,
+                        }}
+                      />
                     </div>
                   </div>
 
-                  <div className="py-6 px-5 border-t border-solid border-secondary">
-                    <BookingInfo
-                      booking={{
-                        barbershop: barbershop,
-                        date:
-                          date && hour
-                            ? setMinutes(
-                                setHours(date, Number(hour.split(":")[0])),
-                                Number(hour.split(":")[1])
-                              )
-                            : undefined,
-                        service: service,
-                      }}
-                    />
-                  </div>
-
-                  <SheetFooter className="px-5">
+                  <SheetFooter className="px-5 py-4 border-t border-solid border-secondary flex-shrink-0">
                     <Button
                       onClick={handleBookingSubmit}
                       disabled={!hour || !date || submitIsLoading}
+                      className="w-full"
                     >
                       {submitIsLoading && (
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
