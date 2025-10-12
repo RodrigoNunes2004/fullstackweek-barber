@@ -184,38 +184,22 @@ const ServiceItem = ({
                           onSelect={handleDateClick}
                           fromDate={addDays(new Date(), 1)}
                           className="w-full"
-                          styles={{
+                          classNames={{
                             months: "w-full",
-                            month: "w-full",
-                            table: "w-full",
-                            head_cell: {
-                              width: "14.28%",
-                              textTransform: "capitalize",
-                              padding: "0.5rem",
-                            },
-                            cell: {
-                              width: "14.28%",
-                              padding: "0.25rem",
-                            },
-                            button: {
-                              width: "100%",
-                              height: "2.5rem",
-                            },
-                            nav_button_previous: {
-                              width: "32px",
-                              height: "32px",
-                            },
-                            nav_button_next: {
-                              width: "32px",
-                              height: "32px",
-                            },
-                            caption: {
-                              textTransform: "capitalize",
-                            },
-                            day: {
-                              width: "100%",
-                              height: "2.5rem",
-                            },
+                            month: "w-full space-y-4",
+                            table: "w-full border-collapse",
+                            head_row: "flex w-full",
+                            head_cell: "text-muted-foreground rounded-md font-normal text-[0.8rem] flex-1 text-center py-2",
+                            row: "flex w-full mt-2",
+                            cell: "flex-1 text-center text-sm p-0 relative h-12",
+                            day: "w-full h-12 p-0 font-normal aria-selected:opacity-100 flex items-center justify-center rounded-md hover:bg-accent hover:text-accent-foreground",
+                            day_selected: "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground",
+                            day_today: "bg-accent text-accent-foreground",
+                            day_outside: "text-muted-foreground opacity-50",
+                            day_disabled: "text-muted-foreground opacity-50",
+                            nav_button_previous: "absolute left-1 h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100",
+                            nav_button_next: "absolute right-1 h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100",
+                            caption: "flex justify-center pt-1 relative items-center text-transform: capitalize",
                           }}
                         />
                       </div>
