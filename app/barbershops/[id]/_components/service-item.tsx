@@ -3,7 +3,14 @@
 import { Button } from "@/app/_components/ui/button";
 import { Calendar } from "@/app/_components/ui/calendar";
 import { Card, CardContent } from "@/app/_components/ui/card";
-import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/app/_components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/app/_components/ui/sheet";
 import { Barbershop, Booking, Service } from "@prisma/client";
 import { signIn, useSession } from "next-auth/react";
 import Image from "next/image";
@@ -17,15 +24,17 @@ import { getDayBookings } from "../_actions/get-day-bookings";
 import { saveBooking } from "../_actions/save-booking";
 import BookingInfo from "@/app/_components/booking-info";
 
-
-
 interface ServiceItemProps {
   barbershop: Barbershop;
   service: Service;
   isAuthenticated: boolean;
 }
 
-const ServiceItem = ({ service, barbershop, isAuthenticated }: ServiceItemProps) => {
+const ServiceItem = ({
+  service,
+  barbershop,
+  isAuthenticated,
+}: ServiceItemProps) => {
   const router = useRouter();
 
   const { data } = useSession();
@@ -88,8 +97,7 @@ const ServiceItem = ({ service, barbershop, isAuthenticated }: ServiceItemProps)
       setHour(undefined);
       setDate(undefined);
       toast("Booking successfully made!", {
-        description: format(newDate, "'For'dd MMMM 'at' HH':'mm'.'", {
-        }),
+        description: format(newDate, "'For'dd MMMM 'at' HH':'mm'.'", {}),
         action: {
           label: "Visualization",
           onClick: () => router.push("/bookings"),
@@ -166,8 +174,10 @@ const ServiceItem = ({ service, barbershop, isAuthenticated }: ServiceItemProps)
                   <div className="py-6 px-5">
                     <div className="flex flex-col lg:flex-row gap-6">
                       {/* Calendar Section */}
-                      <div className="flex-1">
-                        <h3 className="text-lg font-semibold mb-4">Select Date</h3>
+                      <div className="flex-1 min-w-0">
+                        <h3 className="text-lg font-semibold mb-4">
+                          Select Date
+                        </h3>
                         <Calendar
                           mode="single"
                           selected={date}
@@ -175,15 +185,21 @@ const ServiceItem = ({ service, barbershop, isAuthenticated }: ServiceItemProps)
                           fromDate={addDays(new Date(), 1)}
                           className="w-full"
                           styles={{
+                            months: "w-full",
+                            month: "w-full",
+                            table: "w-full",
                             head_cell: {
-                              width: "100%",
+                              width: "14.28%",
                               textTransform: "capitalize",
+                              padding: "0.5rem",
                             },
                             cell: {
-                              width: "100%",
+                              width: "14.28%",
+                              padding: "0.25rem",
                             },
                             button: {
                               width: "100%",
+                              height: "2.5rem",
                             },
                             nav_button_previous: {
                               width: "32px",
@@ -196,15 +212,21 @@ const ServiceItem = ({ service, barbershop, isAuthenticated }: ServiceItemProps)
                             caption: {
                               textTransform: "capitalize",
                             },
+                            day: {
+                              width: "100%",
+                              height: "2.5rem",
+                            },
                           }}
                         />
                       </div>
 
                       {/* Time Selection Section */}
                       {date && (
-                        <div className="flex-1">
-                          <h3 className="text-lg font-semibold mb-4">Select Time</h3>
-                          <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-3 gap-2">
+                        <div className="flex-1 lg:max-w-sm">
+                          <h3 className="text-lg font-semibold mb-4">
+                            Select Time
+                          </h3>
+                          <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-2 gap-2">
                             {timeList.map((time) => (
                               <Button
                                 onClick={() => handleHourClick(time)}
@@ -221,14 +243,16 @@ const ServiceItem = ({ service, barbershop, isAuthenticated }: ServiceItemProps)
                     </div>
                   </div>
 
-
                   <div className="py-6 px-5 border-t border-solid border-secondary">
                     <BookingInfo
                       booking={{
                         barbershop: barbershop,
                         date:
                           date && hour
-                            ? setMinutes(setHours(date, Number(hour.split(":")[0])), Number(hour.split(":")[1]))
+                            ? setMinutes(
+                                setHours(date, Number(hour.split(":")[0])),
+                                Number(hour.split(":")[1])
+                              )
                             : undefined,
                         service: service,
                       }}
@@ -236,8 +260,13 @@ const ServiceItem = ({ service, barbershop, isAuthenticated }: ServiceItemProps)
                   </div>
 
                   <SheetFooter className="px-5">
-                    <Button onClick={handleBookingSubmit} disabled={!hour || !date || submitIsLoading}>
-                      {submitIsLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    <Button
+                      onClick={handleBookingSubmit}
+                      disabled={!hour || !date || submitIsLoading}
+                    >
+                      {submitIsLoading && (
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      )}
                       Confirm Booking
                     </Button>
                   </SheetFooter>
