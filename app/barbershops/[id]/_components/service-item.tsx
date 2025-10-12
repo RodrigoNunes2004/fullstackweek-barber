@@ -166,12 +166,12 @@ const ServiceItem = ({
                   </Button>
                 </SheetTrigger>
 
-                <SheetContent className="p-0 w-full sm:max-w-lg md:max-w-2xl lg:max-w-4xl flex flex-col">
+                <SheetContent className="p-0 w-full sm:max-w-lg md:max-w-2xl lg:max-w-4xl flex flex-col max-h-[90vh] sm:max-h-full">
                   <SheetHeader className="text-left px-5 py-6 border-b border-solid border-secondary flex-shrink-0">
                     <SheetTitle>Make a booking</SheetTitle>
                   </SheetHeader>
 
-                  <div className="flex-1 overflow-y-auto">
+                  <div className="flex-1 overflow-y-auto min-h-0">
                     <div className="py-6 px-5">
                       <div className="flex flex-col lg:flex-row gap-6">
                         {/* Calendar Section */}
@@ -233,7 +233,7 @@ const ServiceItem = ({
                       </div>
                     </div>
 
-                    <div className="py-6 px-5 border-t border-solid border-secondary">
+                    <div className="py-6 px-5 border-t border-solid border-secondary pb-20 sm:pb-6">
                       <BookingInfo
                         booking={{
                           barbershop: barbershop,
@@ -250,7 +250,7 @@ const ServiceItem = ({
                     </div>
                   </div>
 
-                  <SheetFooter className="px-5 py-4 border-t border-solid border-secondary flex-shrink-0">
+                  <SheetFooter className="px-5 py-4 border-t border-solid border-secondary flex-shrink-0 bg-background">
                     <Button
                       onClick={handleBookingSubmit}
                       disabled={!hour || !date || submitIsLoading}
